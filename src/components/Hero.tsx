@@ -1,47 +1,47 @@
 "use client";
-import Link from 'next/link';
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+
+import Link from "next/link";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 export default function Hero() {
   return (
-    <section id="hero" className="section container" style={{ minHeight: '90vh', display: 'flex', alignItems: 'center' }}>
-      <div style={{ maxWidth: '800px' }}>
-        <h1 style={{ fontSize: 'clamp(3rem, 8vw, 5rem)', marginBottom: '1rem', lineHeight: '1.1' }}>
-          Hi, I'm <br />
-          <span className="gradient-text">Ayan Jyoti Bora</span>
-        </h1>
-        <h2 style={{ fontSize: 'clamp(1.5rem, 4vw, 2.5rem)', color: 'var(--text-secondary)', marginBottom: '2rem' }}>
-          Full-Stack & Mobile Developer specializing in React, Node.js, and AI-powered applications.
-        </h2>
-
-        <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '3rem', maxWidth: '600px', lineHeight: '1.8' }}>
-          I build high-performance web and mobile applications with a focus on modern design, robust backend architecture, and seamless user experiences. Experienced in React, Next.js, and React Native.
-        </p>
-
-        <div className="flex gap-4" style={{ marginBottom: '3rem', flexWrap: 'wrap' }}>
-          <Link href="#projects" className="btn btn-primary">
-            View My Work
-          </Link>
-          <a href="/My_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-            Download Resume
-          </a>
-          <a href="mailto:ayanjyotibora8@gmail.com" className="btn btn-outline" style={{ border: 'none' }}>
-            Contact Me
-          </a>
+    <section id="hero" className="hero-section">
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="container hero-layout">
+        <div className="hero-copy">
+          <p className="hero-eyebrow">Full Stack Developer / AI Engineer</p>
+          <h1 className="hero-title">
+            Building
+            <span>intelligent</span>
+            <span className="hero-accent">software.</span>
+          </h1>
+          <p className="hero-description">
+            I design and build thoughtful digital products — from AI-powered workflows and computer vision systems to real-time web and mobile applications.
+          </p>
+          <div className="hero-actions">
+            <Link href="#projects" className="btn btn-primary">Explore selected work <span aria-hidden="true">↗</span></Link>
+            <a href="/My_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-outline">View resume <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="hero-socials" aria-label="Social links">
+            <Link href="https://github.com/Ayanjyoti2003" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></Link>
+            <Link href="https://linkedin.com/in/ayanjyoti-bora" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></Link>
+            <a href="mailto:ayanjyotibora8@gmail.com" aria-label="Email"><FaEnvelope /></a>
+          </div>
         </div>
 
-        <div className="flex gap-6">
-          <Link href="https://github.com/Ayanjyoti2003" target="_blank" style={{ fontSize: '1.5rem', color: 'var(--text-secondary)' }} aria-label="GitHub">
-            <FaGithub style={{ transition: 'color 0.3s ease' }} onMouseOver={(e) => (e.currentTarget.style.color = 'var(--accent-color)')} onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')} />
-          </Link>
-          <Link href="https://linkedin.com/in/ayanjyoti-bora" target="_blank" style={{ fontSize: '1.5rem', color: 'var(--text-secondary)' }} aria-label="LinkedIn">
-            <FaLinkedin style={{ transition: 'color 0.3s ease' }} onMouseOver={(e) => (e.currentTarget.style.color = 'var(--accent-color)')} onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')} />
-          </Link>
-          <a href="mailto:ayanjyotibora8@gmail.com" style={{ fontSize: '1.5rem', color: 'var(--text-secondary)' }} aria-label="Email">
-            <FaEnvelope style={{ transition: 'color 0.3s ease' }} onMouseOver={(e) => (e.currentTarget.style.color = 'var(--accent-color)')} onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')} />
-          </a>
+        <div className="hero-visual" role="img" aria-label="Abstract orbital illustration representing connected software systems">
+          <div className="visual-frame" />
+          <div className="visual-orbit" />
+          <div className="visual-orbit orbit-two" />
+          <div className="visual-core"><span className="visual-mark">AJB</span></div>
+          <span className="visual-node node-one" />
+          <span className="visual-node node-two" />
+          <span className="visual-label label-top">SYSTEMS / 001</span>
+          <span className="visual-label label-bottom">IDEAS INTO INTERFACES</span>
         </div>
       </div>
+      <span className="hero-scroll" aria-hidden="true">Scroll to explore</span>
     </section>
   );
 }
