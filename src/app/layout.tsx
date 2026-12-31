@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Outfit, Inter, Fira_Code } from "next/font/google";
+import { DM_Mono, DM_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
 });
 
-const inter = Inter({
+const dmSans = DM_Sans({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
-const firaCode = Fira_Code({
+const dmMono = DM_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Ayan Jyoti Bora - Full Stack & Mobile Developer",
-  description: "Portfolio of Ayan Jyoti Bora, Full-Stack & Mobile Application Developer specializing in React, Next.js, and React Native.",
+  title: "Ayan Jyoti Bora | Full Stack Developer & AI Engineer",
+  description:
+    "Portfolio of Ayan Jyoti Bora — building AI-powered applications, intelligent workflows, computer vision systems, and full-stack digital products.",
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -41,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} ${inter.variable} ${firaCode.variable} antialiased`}>
+      <body className={`${spaceGrotesk.variable} ${dmSans.variable} ${dmMono.variable} antialiased`}>
         {children}
         <Analytics />
       </body>
