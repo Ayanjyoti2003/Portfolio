@@ -21,7 +21,7 @@ export default function About() {
           <p style={{ color: "var(--text-secondary)", marginBottom: "1.25rem" }}>The Assam Kaziranga University · Jorhat, Assam</p>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: ".5rem", color: "var(--text-muted)", fontSize: ".85rem" }}>
             <span>2022 – June 2026</span>
-            <span style={{ color: "var(--accent-secondary)", fontWeight: 600 }}>CGPA: 8.01/10</span>
+            <span style={{ color: "var(--accent-secondary)", fontWeight: 600 }}>CGPA: 7.9/10</span>
           </div>
         </div>
 
