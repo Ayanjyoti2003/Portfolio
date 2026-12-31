@@ -1,57 +1,69 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const featured = [
   {
     number: "01",
     title: "Krikbuzz Live",
-    type: "Real-time sports platform",
-    description: "A live cricket match centre built for the web and mobile, bringing together ball-by-ball updates, predictions, fan chat and an AI-powered match assistant.",
+    type: "Real-time sports platform · Web + mobile",
+    description: "A live cricket match centre bringing together ball-by-ball updates, predictions, fan chat and an AI-powered match assistant — with separate web and mobile clients.",
     stack: ["Next.js", "FastAPI", "WebSockets", "Expo", "Supabase", "Groq"],
     slug: "krikbuzz-live",
+    image: null,
+    imageAlt: "Krikbuzz Live project preview",
+    visual: "krikbuzz",
   },
   {
     number: "02",
     title: "FormWise",
     type: "Agentic document automation",
-    description: "An AI paperwork assistant designed to discover documents, extract evidence, verify facts and keep people in control of important workflow decisions.",
+    description: "An AI paperwork assistant built to discover documents, extract evidence, verify facts and keep people in control of important workflow decisions.",
     stack: ["Python", "FastAPI", "Strands Agents", "Next.js", "RapidOCR", "ONNX Runtime"],
     slug: "formwise",
+    image: null,
+    imageAlt: "FormWise project preview",
+    visual: "formwise",
   },
   {
     number: "03",
-    title: "Job Intelligence Platform",
-    type: "Collaborative academic project",
-    description: "An AI-assisted platform for job analysis, resume matching and scam detection. Contributed across frontend, backend, AI/ML integration and project delivery as a core team member.",
-    stack: ["Next.js", "TypeScript", "AI/ML", "Backend Engineering"],
-    slug: "job-intelligence-platform",
+    title: "PRISMORG",
+    type: "Computer vision attendance",
+    description: "A face-recognition attendance system combining multi-camera processing with a service-oriented desktop deployment architecture.",
+    stack: ["Python", "FastAPI", "OpenCV", "PostgreSQL", "Electron"],
+    slug: "prismorg",
+    image: null,
+    imageAlt: "PRISMORG project preview",
+    visual: "prismorg",
   },
   {
     number: "04",
-    title: "PRISMORG",
-    type: "Computer vision attendance",
-    description: "A computer-vision attendance system combining face recognition, multi-camera processing and a service-oriented desktop deployment architecture.",
-    stack: ["Python", "FastAPI", "OpenCV", "PostgreSQL", "Electron"],
-    slug: "prismorg",
+    title: "Job Intelligence Platform",
+    type: "Collaborative academic project",
+    description: "An AI-assisted platform for job analysis, resume matching and scam detection. Major contributor on the core development team across frontend, backend and AI/ML integration.",
+    stack: ["Next.js", "TypeScript", "AI/ML", "Backend Engineering"],
+    slug: "job-intelligence-platform",
+    image: null,
+    imageAlt: "Job Intelligence Platform project preview",
+    visual: "jobintel",
   },
 ];
 
-const more = [
-  {
-    title: "Gym Tracker",
-    description: "A React Native fitness app for workout logging, progress analytics and an AI fitness coach, with Firebase and offline data support.",
-    stack: "React Native · Expo · Firebase · AI",
-    image: "/Dashboard.jpeg",
-    repo: "https://github.com/Ayanjyoti2003/Gym-Tracker",
-    demo: "https://expo.dev/accounts/ayanjyoti/projects/gym-tracker",
-  },
-  {
-    title: "Job Shield",
-    description: "A final-year project exploring AI-powered resume analysis, job matching and job scam detection with community reporting workflows.",
-    stack: "Next.js · TypeScript · Node.js · MongoDB",
-    image: "/JobShield.png",
-    repo: "https://github.com/Ayanjyoti2003/Job-Shield",
-  },
-];
+function ProjectVisual({ project }: { project: (typeof featured)[number] }) {
+  return (
+    <div className={`project-card-visual project-visual-${project.visual}`}>
+      {project.image ? (
+        <Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 700px) 100vw, 50vw" />
+      ) : (
+        <div className="project-visual-placeholder" aria-label={project.imageAlt}>
+          <span className="project-visual-index">PROJECT / {project.number}</span>
+          <span className="project-visual-name">{project.title}</span>
+          <span className="project-visual-hint">Project preview coming soon</span>
+        </div>
+      )}
+      <span className="project-visual-open" aria-hidden="true">↗</span>
+    </div>
+  );
+}
 
 export default function Projects() {
   return (
@@ -59,48 +71,31 @@ export default function Projects() {
       <div className="work-heading">
         <div>
           <p className="section-kicker">Selected work · 2025—26</p>
-          <h2 className="section-title">A few things I’ve built.</h2>
+          <h2 className="section-title">Projects built to do something useful.</h2>
         </div>
-        <p className="section-intro">A mix of intelligent systems, useful products and engineering experiments — built to solve real problems.</p>
+        <p className="section-intro">A closer look at four projects across real-time systems, agentic AI, computer vision and full-stack engineering.</p>
       </div>
 
-      <div className="featured-projects">
+      <div className="project-card-grid">
         {featured.map((project) => (
-          <Link className="featured-project" href={`/projects/${project.slug}`} key={project.slug}>
-            <div className="project-number">{project.number}</div>
-            <div className="project-copy">
-              <p className="project-type">{project.type}</p>
+          <Link className="project-card" href={`/projects/${project.slug}`} key={project.slug}>
+            <ProjectVisual project={project} />
+            <div className="project-card-copy">
+              <div className="project-card-meta">
+                <span className="project-type">{project.type}</span>
+                <span className="project-number">{project.number}</span>
+              </div>
               <h3>{project.title}</h3>
               <p className="project-description">{project.description}</p>
               <div className="project-tags">{project.stack.map((item) => <span className="skill-badge" key={item}>{item}</span>)}</div>
+              <span className="project-card-link">Explore case study <span aria-hidden="true">↗</span></span>
             </div>
-            <span className="project-arrow" aria-hidden="true">↗</span>
           </Link>
         ))}
       </div>
-
-      <div className="more-work-heading">
-        <div>
-          <p className="section-kicker">Also in the workshop</p>
-          <h3>More projects</h3>
-        </div>
-        <p>Smaller builds and earlier explorations.</p>
-      </div>
-      <div className="more-projects">
-        {more.map((project) => (
-          <article className="more-project-card" key={project.title}>
-            <div className="more-project-image"><img src={project.image} alt={project.title} /></div>
-            <div className="more-project-copy">
-              <h4>{project.title}</h4>
-              <p>{project.description}</p>
-              <span className="more-project-stack">{project.stack}</span>
-              <div className="more-project-links">
-                <a href={project.repo} target="_blank" rel="noreferrer">Source code ↗</a>
-                {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Project page ↗</a>}
-              </div>
-            </div>
-          </article>
-        ))}
+      <div className="github-more">
+        <p>Want to see more experiments and smaller builds?</p>
+        <a href="https://github.com/Ayanjyoti2003" target="_blank" rel="noopener noreferrer">Explore my GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   );
