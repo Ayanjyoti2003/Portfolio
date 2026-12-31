@@ -218,3 +218,20 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading); font-weight: 600; line-hei
  .project-card-copy .project-description { min-height:0; }
  .github-more { align-items:flex-start; flex-direction:column; }
 }
+
+/* Expertise and direct project actions */
+.expertise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--card-border);border-left:1px solid var(--card-border)}
+.expertise-card{min-width:0;padding:2rem;border-right:1px solid var(--card-border);border-bottom:1px solid var(--card-border);transition:background .3s ease}
+.expertise-card:hover{background:rgba(255,255,255,.018)}
+.expertise-card-top{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+.expertise-number{color:var(--accent-secondary);font:.72rem var(--font-mono)}
+.expertise-rule{height:1px;flex:1;background:var(--card-border)}
+.expertise-card h3{font-size:1.55rem;margin-bottom:.75rem}
+.expertise-card p{max-width:480px;min-height:3.4rem;color:var(--text-secondary);font-size:.92rem}
+.expertise-card .project-tags{margin-top:1.4rem}
+.project-card-main{display:block}
+.project-card-actions{display:flex;align-items:center;gap:1.25rem;padding:0 1.5rem 1.5rem}
+.project-action{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-secondary);font-size:.82rem;font-weight:600}
+.project-action:hover,.project-action-primary{color:var(--accent-secondary)}
+.project-card-actions .project-action+.project-action{padding-left:1.2rem;border-left:1px solid var(--card-border)}
+@media(max-width:700px){.expertise-grid{grid-template-columns:1fr}.expertise-card{padding:1.5rem}.expertise-card p{min-height:0}}
