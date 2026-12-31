@@ -67,10 +67,10 @@ export const projects: Project[] = [
   {
     slug: "job-intelligence-platform",
     number: "03",
-    title: "Job Intelligence Platform",
+    title: "Job Shield",
     category: "AI-assisted job analysis · Team project",
-    summary: "A collaborative platform for analysing job opportunities, matching resumes and identifying potential scams.",
-    overview: "The Job Intelligence Platform was developed as a collaborative academic major project by a six-member team. It brings together job analysis, resume matching and scam-detection workflows to help users assess opportunities more carefully.",
+    summary: "An AI-assisted platform for analysing job opportunities, matching resumes and identifying potential scams.",
+    overview: "Job Shield was developed as a collaborative academic major project by a six-member team. It brings together job analysis, resume matching and scam-detection workflows to help users assess opportunities more carefully.",
     role: "Major contributor and core development team member. Contributed to frontend and backend development, AI/ML integration, testing and debugging, documentation and project coordination.",
     highlights: [
       "AI-assisted job scam analysis and community-informed reporting.",
