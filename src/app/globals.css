@@ -240,3 +240,46 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading); font-weight: 600; line-hei
 /* Preserve the complete Job Shield cover instead of cropping its edges. */
 .project-visual-jobintel img { object-fit:contain !important; object-position:center; background:#f4f6fb; }
 .project-card:hover .project-visual-jobintel img { transform:none; }
+
+/* Preserve full project previews without cropping or distortion. */
+.project-visual-krikbuzz img,
+.project-visual-formwise img,
+.project-visual-prismorg img { object-fit:contain !important; object-position:center; }
+.project-visual-krikbuzz img { background:#101414; }
+.project-visual-formwise img { background:#f8f9fc; }
+.project-visual-prismorg img { background:#171c25; }
+.project-card:hover .project-visual-krikbuzz img,
+.project-card:hover .project-visual-formwise img,
+.project-card:hover .project-visual-prismorg img { transform:none; }
+
+/* Krikbuzz Live case study gallery */
+.case-study-gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; margin-top:2.25rem; }
+.case-study-gallery-item { margin:0; overflow:hidden; border:1px solid var(--card-border); border-radius:12px; background:var(--surface); display:flex; flex-direction:column; transition:border-color .3s ease; }
+.case-study-gallery-item:hover { border-color:var(--card-hover-border); }
+.case-study-gallery-frame { position:relative; width:100%; aspect-ratio:1/2; background:#101414; border-bottom:1px solid var(--card-border); }
+.case-study-gallery-frame img { object-fit:contain; object-position:center; }
+.case-study-gallery-caption { display:flex; align-items:baseline; gap:.75rem; padding:.95rem 1.1rem; }
+.case-study-gallery-index { color:var(--accent-secondary); font:.68rem var(--font-mono); letter-spacing:.08em; }
+.case-study-gallery-title { color:var(--text-primary); font:600 .95rem var(--font-heading); letter-spacing:-.02em; }
+@media(max-width:900px) {
+  .case-study-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+}
+@media(max-width:520px) {
+  .case-study-gallery-grid { grid-template-columns:1fr; }
+}
+
+/* Experience and achievements */
+.experience-timeline{position:relative;margin-top:2.5rem;border-top:1px solid var(--card-border)}
+.experience-entry{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1.25rem;padding:2rem 0;border-bottom:1px solid var(--card-border)}
+.experience-entry-marker{display:flex;justify-content:center;align-items:flex-start;padding-top:.2rem;color:var(--accent-secondary);font:.72rem var(--font-mono)}
+.experience-entry-content{min-width:0}
+.experience-entry-topline,.experience-entry-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.experience-entry-kind,.experience-entry-topline time{font:.67rem var(--font-mono);letter-spacing:.09em;color:var(--text-muted)}
+.experience-entry-topline time{white-space:nowrap}
+.experience-entry-heading{margin-top:1rem}
+.experience-entry-heading h3{font-size:clamp(1.35rem,2.5vw,1.8rem);letter-spacing:-.035em}
+.experience-entry-organisation{margin-top:.25rem;color:var(--accent-secondary);font-size:.9rem}
+.experience-entry-role{flex:none;padding:.4rem .65rem;border:1px solid var(--card-border);border-radius:999px;color:var(--text-secondary);font-size:.72rem}
+.experience-entry-description{max-width:760px;margin-top:1.1rem;color:var(--text-secondary);font-size:.94rem;line-height:1.75}
+.experience-entry .project-tags{margin-top:1.1rem}
+@media(max-width:700px){.experience-entry{grid-template-columns:2.25rem minmax(0,1fr);gap:.5rem;padding:1.5rem 0}.experience-entry-heading{flex-direction:column}.experience-entry-role{white-space:normal}.experience-entry-topline{flex-direction:column;gap:.45rem}}

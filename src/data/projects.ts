@@ -1,3 +1,9 @@
+export type ProjectGalleryItem = {
+  src: string;
+  title: string;
+  alt: string;
+};
+
 export type Project = {
   slug: string;
   number: string;
@@ -9,6 +15,7 @@ export type Project = {
   highlights: string[];
   architecture: string[];
   stack: string[];
+  gallery?: ProjectGalleryItem[];
   repository?: string;
   note?: string;
 };
@@ -37,6 +44,38 @@ export const projects: Project[] = [
       "Shared TypeScript contracts and API utilities used by web and mobile."
     ],
     stack: ["Next.js", "React", "TypeScript", "FastAPI", "Python", "WebSockets", "Expo", "React Native", "Supabase", "Groq"],
+    gallery: [
+      {
+        src: "/krikbuzz/01-home.webp",
+        title: "Home",
+        alt: "Krikbuzz Live home screen displaying the live match card, quick links to Scorecard, Predict, Chat and Ask, and the Open Live Match Centre button."
+      },
+      {
+        src: "/krikbuzz/02-live-match-centre.webp",
+        title: "Live Match Centre",
+        alt: "Krikbuzz Live Match Centre showing the live scoreboard, current run rate, batters, partnership, current bowler and recent over deliveries."
+      },
+      {
+        src: "/krikbuzz/03-commentary.webp",
+        title: "Commentary",
+        alt: "Krikbuzz Live Commentary tab showing the completed over summary, innings report and key moments toggles, and ball-by-ball commentary feed."
+      },
+      {
+        src: "/krikbuzz/04-predictions.webp",
+        title: "Predictions",
+        alt: "Krikbuzz Live Predict tab featuring the next-over prediction scoring rules, status card and prediction history prompt."
+      },
+      {
+        src: "/krikbuzz/05-leaderboard.webp",
+        title: "Leaderboard",
+        alt: "Krikbuzz Live Leaderboard tab showing live rankings and cumulative prediction points for players in the match."
+      },
+      {
+        src: "/krikbuzz/06-ask-the-match.webp",
+        title: "Ask the Match",
+        alt: "Krikbuzz Live Ask the Match tab presenting the database-grounded AI assistant, suggested match questions and question input field."
+      }
+    ],
     note: "The web and mobile clients are separate deliverables; the mobile app is not simply a responsive version of the website."
   },
   {

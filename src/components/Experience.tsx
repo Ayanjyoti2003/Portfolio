@@ -73,23 +73,6 @@ export default function Experience() {
           </article>
         ))}
       </div>
-
-      <style jsx global>{`
-        .experience-timeline{position:relative;margin-top:2.5rem;border-top:1px solid var(--card-border)}
-        .experience-entry{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1.25rem;padding:2rem 0;border-bottom:1px solid var(--card-border)}
-        .experience-entry-marker{display:flex;justify-content:center;align-items:flex-start;padding-top:.2rem;color:var(--accent-secondary);font:.72rem var(--font-mono)}
-        .experience-entry-content{min-width:0}
-        .experience-entry-topline,.experience-entry-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-        .experience-entry-kind,.experience-entry-topline time{font:.67rem var(--font-mono);letter-spacing:.09em;color:var(--text-muted)}
-        .experience-entry-topline time{white-space:nowrap}
-        .experience-entry-heading{margin-top:1rem}
-        .experience-entry-heading h3{font-size:clamp(1.35rem,2.5vw,1.8rem);letter-spacing:-.035em}
-        .experience-entry-organisation{margin-top:.25rem;color:var(--accent-secondary);font-size:.9rem}
-        .experience-entry-role{flex:none;padding:.4rem .65rem;border:1px solid var(--card-border);border-radius:999px;color:var(--text-secondary);font-size:.72rem}
-        .experience-entry-description{max-width:760px;margin-top:1.1rem;color:var(--text-secondary);font-size:.94rem;line-height:1.75}
-        .experience-entry .project-tags{margin-top:1.1rem}
-        @media(max-width:700px){.experience-entry{grid-template-columns:2.25rem minmax(0,1fr);gap:.5rem;padding:1.5rem 0}.experience-entry-heading{flex-direction:column}.experience-entry-role{white-space:normal}.experience-entry-topline{flex-direction:column;gap:.45rem}}
-      `}</style>
     </section>
   );
 }
