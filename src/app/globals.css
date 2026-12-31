@@ -235,3 +235,8 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading); font-weight: 600; line-hei
 .project-action:hover,.project-action-primary{color:var(--accent-secondary)}
 .project-card-actions .project-action+.project-action{padding-left:1.2rem;border-left:1px solid var(--card-border)}
 @media(max-width:700px){.expertise-grid{grid-template-columns:1fr}.expertise-card{padding:1.5rem}.expertise-card p{min-height:0}}
+
+
+/* Preserve the complete Job Shield cover instead of cropping its edges. */
+.project-visual-jobintel img { object-fit:contain !important; object-position:center; background:#f4f6fb; }
+.project-card:hover .project-visual-jobintel img { transform:none; }
