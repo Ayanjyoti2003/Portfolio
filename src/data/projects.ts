@@ -37,7 +37,6 @@ export const projects: Project[] = [
       "Shared TypeScript contracts and API utilities used by web and mobile."
     ],
     stack: ["Next.js", "React", "TypeScript", "FastAPI", "Python", "WebSockets", "Expo", "React Native", "Supabase", "Groq"],
-    repository: "https://github.com/Ayanjyoti2003/Krikbuzz-Live",
     note: "The web and mobile clients are separate deliverables; the mobile app is not simply a responsive version of the website."
   },
   {
@@ -63,7 +62,6 @@ export const projects: Project[] = [
       "Model readiness and observability hooks designed to fail safely."
     ],
     stack: ["Python", "FastAPI", "Strands Agents SDK", "Next.js", "TypeScript", "RapidOCR", "ONNX Runtime", "AWS Textract"],
-    repository: "https://github.com/Ayanjyoti2003/FormWise",
     note: "Built for the Agents for Humans 2026 hackathon."
   },
   {
