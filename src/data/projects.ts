@@ -1,0 +1,120 @@
+export type Project = {
+  slug: string;
+  number: string;
+  title: string;
+  category: string;
+  summary: string;
+  overview: string;
+  role: string;
+  highlights: string[];
+  architecture: string[];
+  stack: string[];
+  repository?: string;
+  note?: string;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "krikbuzz-live",
+    number: "01",
+    title: "Krikbuzz Live",
+    category: "Real-time cricket · Web + mobile",
+    summary: "A real-time match centre that brings the game, its community and AI-powered insights together.",
+    overview: "Krikbuzz Live is a cricket experience spanning a mobile-first web client and a dedicated Expo mobile app. The platform is designed around a continuously updating match centre, with a shared backend serving both clients.",
+    role: "Full-stack project development across the web experience, API integration and mobile foundation.",
+    highlights: [
+      "Live scoreboard and ball-by-ball feed delivered through WebSockets.",
+      "Demo match simulator that keeps the match experience active for development and demonstrations.",
+      "AI-assisted predictions and an “Ask the Match” experience.",
+      "Fan chat and leaderboard features.",
+      "Dedicated React Native app foundation with shared TypeScript contracts and platform-specific secure token storage."
+    ],
+    architecture: [
+      "Next.js App Router web client and Expo / React Native mobile client.",
+      "FastAPI backend for authentication, matches, predictions, chat and match questions.",
+      "WebSocket hub for distributing live match events.",
+      "Supabase Postgres for persistent application data; Groq as the AI provider.",
+      "Shared TypeScript contracts and API utilities used by web and mobile."
+    ],
+    stack: ["Next.js", "React", "TypeScript", "FastAPI", "Python", "WebSockets", "Expo", "React Native", "Supabase", "Groq"],
+    repository: "https://github.com/Ayanjyoti2003/Krikbuzz-Live",
+    note: "The web and mobile clients are separate deliverables; the mobile app is not simply a responsive version of the website."
+  },
+  {
+    slug: "formwise",
+    number: "02",
+    title: "FormWise",
+    category: "Agentic AI · Document workflows",
+    summary: "An AI paperwork assistant built around evidence, verification and human approval.",
+    overview: "FormWise explores how agentic AI can make paperwork workflows more manageable. Its workflow combines document discovery, OCR, evidence-backed extraction and verification, while keeping important decisions reviewable by a person.",
+    role: "Designed and implemented the agent workflow, backend services, observability and supporting frontend experience.",
+    highlights: [
+      "Agent and tool workflow built with the Strands Agents SDK.",
+      "OCR pipeline using RapidOCR with ONNX Runtime, with optional AWS Textract support.",
+      "Evidence-backed fact extraction, verification and conflict detection.",
+      "Human-in-the-loop approval for consequential workflow steps.",
+      "Safe observability that avoids logging prompts, personal data and API keys.",
+      "Model readiness checks and automated tests; 58 tests passed during the reported implementation phase."
+    ],
+    architecture: [
+      "Next.js and TypeScript frontend.",
+      "Python FastAPI backend with Strands agent orchestration.",
+      "OCR provider layer supporting local RapidOCR and optional AWS Textract.",
+      "Model readiness and observability hooks designed to fail safely."
+    ],
+    stack: ["Python", "FastAPI", "Strands Agents SDK", "Next.js", "TypeScript", "RapidOCR", "ONNX Runtime", "AWS Textract"],
+    repository: "https://github.com/Ayanjyoti2003/FormWise",
+    note: "Built for the Agents for Humans 2026 hackathon."
+  },
+  {
+    slug: "job-intelligence-platform",
+    number: "03",
+    title: "Job Intelligence Platform",
+    category: "AI-assisted job analysis · Team project",
+    summary: "A collaborative platform for analysing job opportunities, matching resumes and identifying potential scams.",
+    overview: "The Job Intelligence Platform was developed as a collaborative academic major project by a six-member team. It brings together job analysis, resume matching and scam-detection workflows to help users assess opportunities more carefully.",
+    role: "Major contributor and core development team member. Contributed to frontend and backend development, AI/ML integration, testing and debugging, documentation and project coordination.",
+    highlights: [
+      "AI-assisted job scam analysis and community-informed reporting.",
+      "Resume analysis and job matching workflows.",
+      "Frontend and backend implementation contributions.",
+      "Testing, debugging, documentation and coordination across the team."
+    ],
+    architecture: [
+      "Web application built with a modern TypeScript-based frontend.",
+      "Backend services supporting job and resume workflows.",
+      "AI/ML integration for analysis and matching capabilities."
+    ],
+    stack: ["Next.js", "TypeScript", "Frontend Engineering", "Backend Engineering", "AI/ML"],
+    repository: "https://github.com/sourav-bhowal/job-intelligence-platform",
+    note: "Collaborative academic project. Presented here as a major contributor, not as the sole author or project lead."
+  },
+  {
+    slug: "prismorg",
+    number: "04",
+    title: "PRISMORG",
+    category: "Computer vision · Attendance systems",
+    summary: "A face-recognition attendance system designed for multi-camera processing and dependable desktop operation.",
+    overview: "PRISMORG is an AI attendance system built around face recognition and a desktop-oriented deployment model. The system combines a Python backend with camera processing, persistent records and a desktop client.",
+    role: "Project development spanning computer vision workflows, backend integration and application architecture.",
+    highlights: [
+      "Face recognition pipeline using MTCNN and InceptionResnetV1.",
+      "512-dimensional face embeddings for identity representation.",
+      "Multi-camera processing and attendance recording.",
+      "FastAPI services with PostgreSQL persistence.",
+      "Electron desktop client and Windows service architecture with process supervision and recovery."
+    ],
+    architecture: [
+      "Python computer-vision pipeline for face detection and recognition.",
+      "FastAPI backend and PostgreSQL data layer.",
+      "Electron desktop interface.",
+      "Windows service architecture for background operation and process recovery."
+    ],
+    stack: ["Python", "MTCNN", "InceptionResnetV1", "OpenCV", "FastAPI", "PostgreSQL", "Electron"],
+    repository: "https://github.com/Ayanjyoti2003/AI-Attendance-System"
+  }
+];
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}
