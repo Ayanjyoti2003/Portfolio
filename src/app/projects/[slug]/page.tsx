@@ -17,7 +17,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <main className="case-study-page">
       <div className="container">
-        <Link href="/#projects" className="back-link">← Back to selected work</Link>
+        <Link href="/#projects" className="back-link">← Back to projects</Link>
         <header className="case-study-hero">
           <p className="section-kicker">Project {project.number} / {project.category}</p>
           <h1>{project.title}</h1>

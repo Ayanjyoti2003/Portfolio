@@ -52,24 +52,26 @@ export default function Experience() {
       <div className="work-heading">
         <div>
           <p className="section-kicker">Experience · milestones · recognition</p>
-          <h2 className="section-title">Experience &amp; Achievements.</h2>
+          <h2 className="section-title">Experience &amp; Achievements</h2>
         </div>
-        <p className="section-intro">A timeline of the teams, challenges and opportunities that have shaped how I build software.</p>
       </div>
 
-      <div className="experience-timeline">
-        {entries.map((entry, index) => (
-          <article className="experience-entry" key={entry.title}>
-            <div className="experience-entry-marker" aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span></div>
-            <div className="experience-entry-content">
-              <div className="experience-entry-topline"><span className="experience-entry-kind">{entry.kind}</span><time>{entry.date}</time></div>
-              <div className="experience-entry-heading">
-                <div><h3>{entry.title}</h3><p className="experience-entry-organisation">{entry.organisation}</p></div>
-                <span className="experience-entry-role">{entry.role}</span>
-              </div>
-              <p className="experience-entry-description">{entry.description}</p>
-              <div className="project-tags">{entry.tags.map((tag) => <span className="skill-badge" key={tag}>{tag}</span>)}</div>
+      <div className="experience-list">
+        {entries.map((entry) => (
+          <article className="experience-card" key={entry.title}>
+            <div className="experience-entry-topline">
+              <span className="experience-entry-kind">{entry.kind}</span>
+              <time className="experience-entry-date">{entry.date}</time>
             </div>
+            <div className="experience-entry-heading">
+              <div>
+                <h3>{entry.title}</h3>
+                <p className="experience-entry-organisation">{entry.organisation}</p>
+              </div>
+              <span className="experience-entry-role">{entry.role}</span>
+            </div>
+            <p className="experience-entry-description">{entry.description}</p>
+            <div className="project-tags">{entry.tags.map((tag) => <span className="skill-badge" key={tag}>{tag}</span>)}</div>
           </article>
         ))}
       </div>

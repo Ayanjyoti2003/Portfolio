@@ -23,9 +23,9 @@ export default function Footer() {
             <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '1.5rem', fontFamily: 'var(--font-heading)' }}>Quick Links</h3>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.8rem', padding: 0 }}>
               <li><Link href="#about" style={{ color: 'var(--text-secondary)', transition: 'color 0.3s' }} onMouseOver={(e) => (e.currentTarget.style.color = 'var(--accent-color)')} onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>About</Link></li>
-              <li><Link href="#skills" style={{ color: 'var(--text-secondary)', transition: 'color 0.3s' }} onMouseOver={(e) => (e.currentTarget.style.color = 'var(--accent-color)')} onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>Skills</Link></li>
-              <li><Link href="#experience" style={{ color: 'var(--text-secondary)', transition: 'color 0.3s' }} onMouseOver={(e) => (e.currentTarget.style.color = 'var(--accent-color)')} onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>Experience</Link></li>
               <li><Link href="#projects" style={{ color: 'var(--text-secondary)', transition: 'color 0.3s' }} onMouseOver={(e) => (e.currentTarget.style.color = 'var(--accent-color)')} onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>Projects</Link></li>
+              <li><Link href="#skills" style={{ color: 'var(--text-secondary)', transition: 'color 0.3s' }} onMouseOver={(e) => (e.currentTarget.style.color = 'var(--accent-color)')} onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>Expertise</Link></li>
+              <li><Link href="#experience" style={{ color: 'var(--text-secondary)', transition: 'color 0.3s' }} onMouseOver={(e) => (e.currentTarget.style.color = 'var(--accent-color)')} onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>Experience</Link></li>
             </ul>
           </div>
 

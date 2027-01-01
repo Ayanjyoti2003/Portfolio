@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 
 const links = [
   { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
   { label: "Expertise", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Selected work", href: "#projects" },
 ];
 
 export default function Navbar() {

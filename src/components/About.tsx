@@ -2,7 +2,7 @@ export default function About() {
   return (
     <section id="about" className="section container">
       <p className="section-kicker">A little about me</p>
-      <h2 className="section-title" style={{ marginBottom: "2rem" }}>Engineering with curiosity and intent.</h2>
+      <h2 className="section-title" style={{ marginBottom: "2rem" }}>About</h2>
 
       <div style={{ marginBottom: "3rem", color: "var(--text-secondary)", fontSize: "1.05rem", lineHeight: "1.85", maxWidth: "820px" }}>
         <p style={{ marginBottom: "1rem" }}>

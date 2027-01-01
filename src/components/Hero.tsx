@@ -20,7 +20,7 @@ export default function Hero() {
             I design and build thoughtful digital products — from AI-powered workflows and computer vision systems to real-time web and mobile applications.
           </p>
           <div className="hero-actions">
-            <Link href="#projects" className="btn btn-primary">Explore selected work <span aria-hidden="true">↗</span></Link>
+            <Link href="#projects" className="btn btn-primary">View projects <span aria-hidden="true">↗</span></Link>
             <a href="/My_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-outline">View resume <span aria-hidden="true">↗</span></a>
           </div>
           <div className="hero-socials" aria-label="Social links">
@@ -37,11 +37,8 @@ export default function Hero() {
           <div className="visual-core"><span className="visual-mark">AJB</span></div>
           <span className="visual-node node-one" />
           <span className="visual-node node-two" />
-          <span className="visual-label label-top">SYSTEMS / 001</span>
-          <span className="visual-label label-bottom">IDEAS INTO INTERFACES</span>
         </div>
       </div>
-      <span className="hero-scroll" aria-hidden="true">Scroll to explore</span>
     </section>
   );
 }
