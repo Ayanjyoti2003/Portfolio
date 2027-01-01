@@ -24,6 +24,7 @@ export const projects: Project[] = [
   {
     slug: "krikbuzz-live",
     number: "01",
+    repository: "https://github.com/Ayanjyoti2003/Krikbuzz-Live",
     title: "Krikbuzz Live",
     category: "Real-time cricket · Web + mobile",
     summary: "A real-time match centre that brings the game, its community and AI-powered insights together.",
@@ -81,6 +82,7 @@ export const projects: Project[] = [
   {
     slug: "formwise",
     number: "02",
+    repository: "https://github.com/Ayanjyoti2003/AI-Paperwork",
     title: "FormWise",
     category: "Agentic AI · Document workflows",
     summary: "An AI paperwork assistant built around evidence, verification and human approval.",

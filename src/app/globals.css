@@ -233,8 +233,8 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading); font-weight: 600; line-hei
 
 
 /* Preserve the complete Job Shield cover instead of cropping its edges. */
-.project-visual-jobintel img { object-fit:contain !important; object-position:center; background:#f4f6fb; }
-.project-card:hover .project-visual-jobintel img { transform:none; }
+.project-visual-job-intelligence-platform img { object-fit:contain !important; object-position:center; background:#f4f6fb; }
+.project-card:hover .project-visual-job-intelligence-platform img { transform:none; }
 
 /* Preserve full project previews without cropping or distortion. */
 .project-visual-krikbuzz img,
