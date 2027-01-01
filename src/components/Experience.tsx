@@ -1,57 +1,106 @@
+const entries = [
+  {
+    date: "DEC 2026",
+    kind: "COMPETITION · AI ENGINEERING",
+    categoryType: "milestone",
+    title: "India AI Open 2026",
+    organisation: "AccioJob",
+    role: "Round 2 · Project development",
+    points: [
+      "Cleared the first-round assessment and qualified for Round 2.",
+      "Built Krikbuzz Live for the Round 2 problem statement and completed the AI walkthrough evaluation.",
+    ],
+    tags: ["Krikbuzz Live", "AI Engineering", "Full-stack Development"],
+  },
+  {
+    date: "SEP 2026",
+    kind: "HACKATHON · AGENTIC AI",
+    categoryType: "milestone",
+    title: "Agents for Humans",
+    organisation: "Devpost Hackathon",
+    role: "Team Lead · Two-person team",
+    points: [
+      "Led a two-person team to build FormWise, an AI-powered paperwork assistant.",
+      "Contributed across the agentic workflow, document intelligence pipeline, and application implementation.",
+    ],
+    tags: ["FormWise", "Strands Agents SDK", "Document Intelligence"],
+  },
+  {
+    date: "AUG 2025",
+    kind: "NATIONAL HACKATHON · COMPUTER VISION",
+    categoryType: "milestone",
+    title: "IBM National Hackathon 2025",
+    organisation: "S-VYASA University · Bengaluru",
+    role: "Team Lead · Four-person team",
+    points: [
+      "Represented The Assam Kaziranga University and led a four-member team to the finalist round.",
+      "Built an AI-powered contactless office access system combining face recognition, employee identification, and attendance logging.",
+    ],
+    tags: ["Finalist", "Computer Vision", "FastAPI", "React"],
+  },
+  {
+    date: "JUL – AUG 2025",
+    kind: "PROFESSIONAL EXPERIENCE",
+    categoryType: "work",
+    title: "Full Stack Web Development Intern",
+    organisation: "Future Interns",
+    role: "Intern",
+    points: [
+      "Built and deployed three full-stack web applications covering frontend interfaces, backend APIs, authentication, and database integration.",
+      "Delivered a personal portfolio website, MiniShop, and a rebranding of the JioSaavn webpage.",
+    ],
+    tags: ["React", "Next.js", "Node.js", "MongoDB"],
+  },
+  {
+    date: "2023",
+    kind: "HACKATHON · PRODUCT DESIGN",
+    categoryType: "milestone",
+    title: "Smart India Hackathon",
+    organisation: "University-level proposal",
+    role: "Core concept & UI/UX design",
+    points: [
+      "Proposed the core concept for an Alumni–Student Interaction and Management Platform, defining its product vision and features.",
+      "Played a major role in UI/UX design using Figma and collaborated on the proposal and presentation submitted through the university.",
+    ],
+    tags: ["Product Concept", "Figma", "UI/UX Design"],
+  },
+] as const;
+
 export default function Experience() {
   return (
-    <section id="experience" className="section container">
-      <h2 style={{ fontSize: '2.5rem', marginBottom: '3rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-        Experience & Hackathons
-        <div style={{ height: '1px', flexGrow: 1, backgroundColor: 'var(--card-border)', maxWidth: '300px' }}></div>
-      </h2>
+    <section id="experience" className="section container experience-section">
+      <div className="work-heading">
+        <div>
+          <p className="section-kicker">Experience · milestones · recognition</p>
+          <h2 className="section-title">Experience</h2>
+        </div>
+      </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-        <div className="glass-card" style={{ position: 'relative', overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', top: 0, left: 0, width: '4px', height: '100%', background: 'var(--accent-color)' }}></div>
-          <div className="flex" style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: '1rem', gap: '1rem' }}>
-            <div>
-              <h3 style={{ fontSize: '1.5rem', color: 'var(--text-primary)' }}>Full Stack Web Development Intern</h3>
-              <h4 style={{ fontSize: '1.1rem', color: 'var(--accent-color)', fontWeight: 500 }}>Future Interns</h4>
+      <div className="experience-list">
+        {entries.map((entry) => (
+          <article
+            className={`experience-card ${entry.categoryType === "work" ? "experience-card-work" : "experience-card-milestone"}`}
+            key={entry.title}
+          >
+            <div className="experience-entry-topline">
+              <span className="experience-entry-kind">{entry.kind}</span>
+              <time className="experience-entry-date">{entry.date}</time>
             </div>
-            <div style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>07/2025 – 08/2025</div>
-          </div>
-          
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-            <li style={{ position: 'relative', paddingLeft: '1.5rem', color: 'var(--text-secondary)' }}>
-                <span style={{ position: 'absolute', left: 0, color: 'var(--accent-color)', fontFamily: 'var(--font-mono)' }}>▹</span>
-                Developed and deployed 3 full-stack web applications using React, Next.js, Node.js, and MongoDB.
-            </li>
-            <li style={{ position: 'relative', paddingLeft: '1.5rem', color: 'var(--text-secondary)' }}>
-                <span style={{ position: 'absolute', left: 0, color: 'var(--accent-color)', fontFamily: 'var(--font-mono)' }}>▹</span>
-                Implemented secure authentication using Firebase and backend APIs.
-            </li>
-            <li style={{ position: 'relative', paddingLeft: '1.5rem', color: 'var(--text-secondary)' }}>
-                <span style={{ position: 'absolute', left: 0, color: 'var(--accent-color)', fontFamily: 'var(--font-mono)' }}>▹</span>
-                Optimized frontend performance and reduced load times through Next.js optimizations.
-            </li>
-          </ul>
-        </div>
-
-        <div className="glass-card" style={{ position: 'relative', overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', top: 0, left: 0, width: '4px', height: '100%', background: 'var(--accent-secondary)' }}></div>
-          <div className="flex" style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: '1rem', gap: '1rem' }}>
-            <div>
-              <h3 style={{ fontSize: '1.5rem', color: 'var(--text-primary)' }}>IBM National Hackathon 2025 <span style={{ fontSize: '0.9rem', backgroundColor: 'rgba(140, 0, 255, 0.2)', padding: '0.2rem 0.5rem', borderRadius: '4px', marginLeft: '0.5rem', verticalAlign: 'middle', border: '1px solid var(--accent-secondary)', color: '#fff' }}>Final Round</span></h3>
+            <div className="experience-entry-heading">
+              <div>
+                <h3>{entry.title}</h3>
+                <p className="experience-entry-organisation">{entry.organisation}</p>
+              </div>
+              <span className="experience-entry-role">{entry.role}</span>
             </div>
-          </div>
-          <p style={{ color: 'var(--text-secondary)' }}>
-            Led a 4-member team to develop an AI-powered employee recognition system. Delivered a working prototype with face recognition + attendance logging in 24 hours.
-          </p>
-        </div>
-
-        <div className="glass-card" style={{ position: 'relative', overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', top: 0, left: 0, width: '4px', height: '100%', background: 'var(--accent-secondary)' }}></div>
-          <h3 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>Smart India Hackathon</h3>
-          <p style={{ color: 'var(--text-secondary)' }}>
-            Designed an Alumni–Student Interaction & Management Platform.
-          </p>
-        </div>
+            <ul className="experience-points">
+              {entry.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <div className="project-tags">{entry.tags.map((tag) => <span className="skill-badge" key={tag}>{tag}</span>)}</div>
+          </article>
+        ))}
       </div>
     </section>
   );

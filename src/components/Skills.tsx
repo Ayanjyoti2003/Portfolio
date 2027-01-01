@@ -1,63 +1,9 @@
-import SkillBadge from './SkillBadge';
-
-export default function Skills() {
-  const languages = ['JavaScript', 'Python', 'TypeScript', 'HTML', 'CSS'];
-  const frontend = ['React.js', 'Next.js', 'React Native (Expo)', 'Tailwind CSS'];
-  const backend = ['Node.js', 'Express.js', 'FastAPI'];
-  const databases = ['MongoDB', 'MySQL', 'PostgreSQL', 'Firebase (Firestore)', 'Supabase'];
-  const tools = ['Git', 'GitHub', 'Postman', 'Vercel', 'Render', 'Expo', 'Figma'];
-  const apisAuth = ['REST APIs', 'API Integration', 'Firebase Auth', 'Google Sign-In', 'JWT Authentication'];
-
-  return (
-    <section id="skills" className="section container">
-      <h2 style={{ fontSize: '2.5rem', marginBottom: '3rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-        Skills & Technologies
-        <div style={{ height: '1px', flexGrow: 1, backgroundColor: 'var(--card-border)', maxWidth: '300px' }}></div>
-      </h2>
-
-      <div className="grid-cols-2" style={{ gap: '2rem' }}>
-        <div className="glass-card">
-          <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>Languages & Core</h3>
-          <div className="flex" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
-            {languages.map(skill => <SkillBadge key={skill} skill={skill} />)}
-          </div>
-        </div>
-
-        <div className="glass-card">
-          <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>Frontend</h3>
-          <div className="flex" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
-            {frontend.map(skill => <SkillBadge key={skill} skill={skill} />)}
-          </div>
-        </div>
-
-        <div className="glass-card">
-          <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>Backend</h3>
-          <div className="flex" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
-            {backend.map(skill => <SkillBadge key={skill} skill={skill} />)}
-          </div>
-        </div>
-
-        <div className="glass-card">
-          <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>Databases</h3>
-          <div className="flex" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
-            {databases.map(skill => <SkillBadge key={skill} skill={skill} />)}
-          </div>
-        </div>
-
-        <div className="glass-card">
-          <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>Tools & Dev Platforms</h3>
-          <div className="flex" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
-            {tools.map(skill => <SkillBadge key={skill} skill={skill} />)}
-          </div>
-        </div>
-
-        <div className="glass-card">
-          <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>APIs & Authentication</h3>
-          <div className="flex" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
-            {apisAuth.map(skill => <SkillBadge key={skill} skill={skill} />)}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+const groups = [
+{title:"Full-stack engineering",description:"Building end-to-end applications, from interfaces and APIs to data persistence and authentication.",skills:["JavaScript","TypeScript","React.js","Next.js","Node.js","Express.js","FastAPI","REST APIs","JWT"]},
+{title:"AI & intelligent systems",description:"Integrating AI capabilities into practical products and building agent-driven workflows.",skills:["Python","LLM integration","Agentic workflows","Strands Agents SDK","Groq","OpenRouter"]},
+{title:"Computer vision",description:"Working with image-based recognition pipelines and real-world camera processing.",skills:["OpenCV","MTCNN","InceptionResnetV1","Face recognition","ONNX Runtime"]},
+{title:"Web & mobile interfaces",description:"Creating responsive web experiences and dedicated cross-platform mobile applications.",skills:["React Native","Expo","Tailwind CSS","NativeWind","HTML","CSS"]},
+{title:"Data & infrastructure",description:"Connecting applications to databases, cloud services and deployment platforms.",skills:["PostgreSQL","MongoDB","MySQL","Firebase","Supabase","Vercel","Render"]},
+{title:"Engineering workflow",description:"The tools and practices used to build, test, debug and ship software.",skills:["Git","GitHub","Postman","Figma","API integration","Firebase Auth","Google Sign-In"]}
+];
+export default function Skills(){return <section id="skills" className="section container expertise-section"><div className="work-heading"><div><p className="section-kicker">What I work with</p><h2 className="section-title">Expertise</h2></div></div><div className="expertise-grid">{groups.map(group=><article className="expertise-card" key={group.title}><h3>{group.title}</h3><p>{group.description}</p><div className="project-tags">{group.skills.map(skill=><span className="skill-badge" key={skill}>{skill}</span>)}</div></article>)}</div></section>}
