@@ -955,7 +955,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 600; lin
   padding: 0.7rem 0.9rem;
   border-bottom: 1px solid var(--card-border);
 }
+.gallery-lightbox-meta { display: flex; align-items: baseline; gap: 0.6rem; min-width: 0; }
 .gallery-lightbox-title { color: var(--text-primary); font-size: 0.88rem; font-weight: 600; }
+.gallery-lightbox-count { color: var(--text-muted); font: 500 0.72rem var(--font-mono); }
 .gallery-lightbox-controls { display: flex; align-items: center; gap: 0.35rem; }
 .gallery-lightbox-btn {
   width: 30px;
@@ -971,7 +973,14 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 600; lin
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 .gallery-lightbox-btn:hover { border-color: var(--accent-secondary); color: var(--accent-secondary); }
-.gallery-lightbox-stage { padding: 0.85rem; background: #0e1316; display: flex; justify-content: center; overflow: auto; }
+.gallery-lightbox-stage {
+  padding: 0.85rem;
+  background: #0e1316;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
 .gallery-lightbox-image { width: auto; height: auto; max-width: 100%; max-height: 76vh; border-radius: 8px; }
 
 /* Contact strip */
@@ -1117,7 +1126,19 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 600; lin
   .case-study-next-link { align-items: flex-start; }
 }
 @media (max-width: 560px) {
-  .case-study-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  .case-study-gallery-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.85rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: thin;
+  }
+  .case-study-gallery-item {
+    flex: 0 0 64%;
+    scroll-snap-align: start;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
