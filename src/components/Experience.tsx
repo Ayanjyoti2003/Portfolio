@@ -52,7 +52,7 @@ export default function Experience() {
       <div className="work-heading">
         <div>
           <p className="section-kicker">Experience · milestones · recognition</p>
-          <h2 className="section-title">Experience &amp; Achievements</h2>
+          <h2 className="section-title">Experience</h2>
         </div>
       </div>
 

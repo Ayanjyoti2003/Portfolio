@@ -19,7 +19,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div className="container">
         <Link href="/#projects" className="back-link">← Back to projects</Link>
         <header className="case-study-hero">
-          <p className="section-kicker">Project {project.number} / {project.category}</p>
+          <p className="section-kicker">{project.category}</p>
           <h1>{project.title}</h1>
           <p className="case-study-summary">{project.summary}</p>
           <div className="case-study-meta">
@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <section className="case-study-section" aria-labelledby="case-study-gallery-heading">
             <p className="section-kicker">02 / Product screens</p>
             <h2 id="case-study-gallery-heading">Inside the experience</h2>
-            <p className="case-study-body">A walkthrough of the mobile app in product-flow order — from the live match overview through commentary, predictions, rankings and database-grounded Q&amp;A.</p>
+            <p className="case-study-body">A product-flow walkthrough, from the live match overview to commentary, predictions, rankings and match Q&amp;A.</p>
             <div className="case-study-gallery-grid">
               {project.gallery.map((shot, index) => (
                 <figure className="case-study-gallery-item" key={shot.src}>
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {project.note && <p className="case-study-note">{project.note}</p>}
         </section>
 
-        {project.repository && <div className="case-study-footer"><a className="btn btn-primary" href={project.repository} target="_blank" rel="noreferrer">View source code ↗</a></div>}
+        {project.repository && <div className="case-study-footer"><a className="project-link project-link-badge" href={project.repository} target="_blank" rel="noreferrer">GitHub repository ↗</a>{project.slug === "krikbuzz-live" && <span className="project-link project-link-badge project-link-muted">Android APK · Coming soon</span>}</div>}
       </div>
     </main>
   );

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { DM_Mono, DM_Sans, Space_Grotesk } from "next/font/google";
+import { DM_Mono, DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const manrope = Manrope({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
@@ -43,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${spaceGrotesk.variable} ${dmSans.variable} ${dmMono.variable} antialiased`}>
+      <body className={`${manrope.variable} ${dmSans.variable} ${dmMono.variable} antialiased`}>
         {children}
         <Analytics />
       </body>
