@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Expertise", href: "#skills" },
-  { label: "Experience", href: "#experience" },
+  { label: "About", href: "/#about", sectionId: "about" },
+  { label: "Projects", href: "/#projects", sectionId: "projects" },
+  { label: "Expertise", href: "/#skills", sectionId: "skills" },
+  { label: "Experience", href: "/#experience", sectionId: "experience" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -23,24 +26,45 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = links
-      .map(({ href }) => document.querySelector(href))
-      .filter((section): section is Element => Boolean(section));
+    if (!isHome) {
+      setActiveSection(pathname.startsWith("/projects/") ? "projects" : "");
+      return;
+    }
+
+    const observedIds = ["hero", ...links.map(({ sectionId }) => sectionId)];
+    const sections = observedIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => Boolean(section));
     if (!sections.length) return;
+
+    const handleTopClear = () => {
+      if (window.scrollY < 140) setActiveSection("");
+    };
+    handleTopClear();
+    window.addEventListener("scroll", handleTopClear, { passive: true });
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 140) {
+          setActiveSection("");
+          return;
+        }
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target instanceof HTMLElement) setActiveSection(`#${visible.target.id}`);
+        if (visible?.target instanceof HTMLElement) {
+          setActiveSection(visible.target.id === "hero" ? "" : visible.target.id);
+        }
       },
-      { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.15, 0.4] }
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.15, 0.4] }
     );
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", handleTopClear);
+      observer.disconnect();
+    };
+  }, [isHome, pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -59,12 +83,16 @@ export default function Navbar() {
         <div className="logo"><Link href="/" aria-label="Ayan Jyoti Bora — home">AJB.</Link></div>
         <div className="nav-links">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className={`nav-link ${activeSection === link.href ? "active" : ""}`}>
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`nav-link ${activeSection === link.sectionId ? "active" : ""}`}
+            >
               {link.label}
             </Link>
           ))}
         </div>
-        <Link href="#contact" className="nav-cta">Let's talk ↗</Link>
+        <Link href="/#contact" className="nav-cta">Let&apos;s talk ↗</Link>
         <button
           type="button"
           className="nav-menu-button"
@@ -82,7 +110,7 @@ export default function Navbar() {
           {links.map((link) => (
             <Link key={link.href} href={link.href} onClick={closeMenu}>{link.label}</Link>
           ))}
-          <Link href="#contact" onClick={closeMenu}>Let's talk ↗</Link>
+          <Link href="/#contact" onClick={closeMenu}>Let&apos;s talk ↗</Link>
         </div>
       )}
     </nav>
